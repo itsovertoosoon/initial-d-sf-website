@@ -25,7 +25,7 @@ const RACERS = [
     { name: 'BAKA',  img: 'Headshots/BAKA.JPG'  },
     { name: 'CHON!', img: null                   },
     { name: 'DUSK',  img: 'Headshots/DUSK.JPG'  },
-    { name: 'GONZO', img: null                   },
+    { name: 'GONZO', img: 'Headshots/GONZO.png' },
     { name: 'HT',    img: 'Headshots/HT.JPG'    },
     { name: 'JINRO', img: 'Headshots/JINRO.JPG' },
     { name: 'JJ',    img: 'Headshots/jj.png'      },
