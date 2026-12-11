@@ -43,7 +43,9 @@ async function loadVideos() {
 
         const uploadsId = chData.items[0].contentDetails.relatedPlaylists.uploads;
 
-        // 2. Fetch videos from that playlist (50 per page, up to 10 pages = 500 videos max)
+        // 2. Fetch videos from that playlist (50 per page, up to 30 pages = 1,500 videos max).
+        //    Was 10 pages until 2026-12-10: the channel passed 500 public videos, so every
+        //    racer profile and the videos page silently lost everything older than the newest 500.
         let videos    = [];
         let pageToken = '';
         let pages     = 0;
@@ -74,7 +76,7 @@ async function loadVideos() {
             videos    = videos.concat(batch);
             pageToken = data.nextPageToken || '';
             pages++;
-        } while (pageToken && pages < 10); // safety cap: 10 pages × 50 = 500 videos max
+        } while (pageToken && pages < 30); // safety cap: 30 pages × 50 = 1,500 videos max
 
         writeYTCache(videos);
         return { status: 'ok', videos: applyTags(videos) };
